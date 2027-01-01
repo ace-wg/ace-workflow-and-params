@@ -415,6 +415,8 @@ When the access token targets a group-audience, the RS that does not store an ol
 
 ### Examples
 
+The examples in {{fig-example-AS-to-C-token-upload}}, {{fig-example-AS-to-C-token-upload-success-ret-token}}, and {{fig-example-AS-to-C-token-hash}} assume that the successful response from the RS to the AS includes neither a payload nor a Content-Format Option. The AS therefore sets the "from_rs" parameter to an empty, untagged CBOR byte string (see {{sec-from_rs}}).
+
 {{fig-example-AS-to-C-token-upload}} shows an example, with first an access token request from C to the AS and then an access token response from the AS to C, following the issue of an access token bound to a symmetric PoP key.
 
 The access token request specifies the "token_upload" parameter with value 0. That is, C indicates that it requires neither the access token nor the corresponding token hash from the AS, in the case that the AS successfully uploads the access token to the RS.
@@ -446,6 +448,7 @@ Consistent with the value of the "token_upload" parameter in the access token re
    Payload:
    {
       e'token_upload' : 0,
+           e'from_rs' : h'',
      / expires_in / 2 : 3600,
      / cnf /        8 : {
        / COSE_Key / 1 : {
@@ -489,6 +492,7 @@ Consistent with the value of the "token_upload" parameter in the access token re
    Payload:
    {
         e'token_upload' : 0,
+             e'from_rs' : h'',
      / access_token / 1 : h'd08343a1...4819',
        / (full CWT elided for brevity;
           CWT contains the symmetric PoP key in the "cnf" claim) /
@@ -627,6 +631,7 @@ Consistent with the value of the "token_upload" parameter in the access token re
    Payload:
    {
       e'token_upload' : 0,
+           e'from_rs' : h'',
         e'token_hash' : h'0153269057e12fe2b74ba07c892560a2d7
                           53877eb62ff44d5a19002530ed97ffe4',
      / expires_in / 2 : 3600,
